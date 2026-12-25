@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "summary": {
+    "selected": 2,
+    "present": 1,
+    "missing": 1,
+    "total_bytes": 78
+  },
+  "details": {
+    "files": [
+      {
+        "path": "script.py",
+        "size": 78,
+        "sha256": "9d271b018bc1ac0e010a82e67bc9ee01526791835002ea815772b6a3efb38ba0"
+      }
+    ],
+    "missing": [
+      "absent.txt"
+    ],
+    "replay": [
+      "python",
+      "script.py"
+    ],
+    "environment": {
+      "python": "3.12"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "files": [
+    "script.py",
+    "absent.txt"
+  ],
+  "replay": [
+    "python",
+    "script.py"
+  ],
+  "environment": {
+    "python": "3.12"
+  }
+}
