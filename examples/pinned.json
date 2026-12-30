@@ -1,0 +1,17 @@
+{
+  "files": [
+    "script.py",
+    "data.txt"
+  ],
+  "replay": [
+    "python",
+    "script.py"
+  ],
+  "environment": {
+    "python": "3.12"
+  },
+  "expected_sha256": {
+    "data.txt": "038cba8dbb342a8d83028443d6150bb4b81f490ccfdeb27e7ed9ef70fa15d4a6",
+    "script.py": "9d271b018bc1ac0e010a82e67bc9ee01526791835002ea815772b6a3efb38ba0"
+  }
+}

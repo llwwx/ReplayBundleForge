@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "summary": {
+    "selected": 2,
+    "present": 2,
+    "missing": 0,
+    "total_bytes": 86,
+    "changed": 1
+  },
+  "details": {
+    "files": [
+      {
+        "path": "data.txt",
+        "size": 8,
+        "sha256": "13550350a8681c84c861aac2e5b440161c2b33a3e4f302ac680ca5b686de48de"
+      },
+      {
+        "path": "script.py",
+        "size": 78,
+        "sha256": "9d271b018bc1ac0e010a82e67bc9ee01526791835002ea815772b6a3efb38ba0"
+      }
+    ],
+    "missing": [],
+    "replay": [
+      "python",
+      "script.py"
+    ],
+    "environment": {
+      "python": "3.12"
+    },
+    "changed": [
+      {
+        "path": "data.txt",
+        "expected": "038cba8dbb342a8d83028443d6150bb4b81f490ccfdeb27e7ed9ef70fa15d4a6",
+        "actual": "13550350a8681c84c861aac2e5b440161c2b33a3e4f302ac680ca5b686de48de"
+      }
+    ]
+  }
+}

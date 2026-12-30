@@ -2,7 +2,7 @@
 
 <img src="assets/banner.svg" alt="ReplayBundleForge · Build a portable replay manifest from explicitly selected project files." width="100%">
 
-**Build a portable replay manifest from explicitly selected project files.**
+**Check the bytes behind a replay manifest before creating a ZIP.**
 
 <img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
 
@@ -11,6 +11,28 @@
 [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
 </div>
+
+**One-minute check** · Python 3.11+ · Run from the checkout · Standard library only
+
+Both files still exist and their sizes match the baseline. The pinned digest for `data.txt` is for the eight bytes `sample!\n`. The current [input](examples/data.txt) contains `example\n`, also eight bytes.
+
+```bash
+python replaybundleforge.py examples/pinned.json --json
+```
+
+[Input](examples/pinned.json) → [Full report](examples/pinned.report.json) · `REVIEW` · exit `1`.
+
+Reported `summary`
+
+```json
+{"selected":2,"present":2,"missing":0,"total_bytes":86,"changed":1}
+```
+
+## How to lock a reviewed file set
+
+Start from a reviewed report and build `expected_sha256` as `{row["path"]: row["sha256"] for row in report["details"]["files"]}`. Supply one 64-digit hexadecimal digest per selected path. Extra or missing keys are invalid. The comparison reports missing files separately from changed files and lists both hashes in `details.changed`.
+
+Run the check first. A mismatch returns review code 1. Packing with `--pack` refuses a missing or changed file before opening the ZIP and exits 2. Keep the baseline separately from editable inputs. The digest checks equality with that baseline. Verify its source independently.
 
 ## Why ReplayBundleForge?
 

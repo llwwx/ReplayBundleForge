@@ -1,4 +1,4 @@
-"""Local-first project analysis and CLI."""
+"""Build a portable replay manifest from explicitly selected project files."""
 
 from __future__ import annotations
 
@@ -45,12 +45,41 @@ def _object(pairs):
     return result
 
 
+def _finite_float(value):
+    parsed = float(value)
+    if not math.isfinite(parsed):
+        raise ValueError(f"number out of range: {value}")
+    return parsed
+
+
 def _constant(value):
     raise ValueError(f"invalid JSON constant: {value}")
 
 
 PROJECT = "ReplayBundleForge"
 TAGLINE = "Build a portable replay manifest from explicitly selected project files."
+
+
+def _pins(data, files):
+    """Require a complete set of path-specific digests when a baseline is supplied."""
+    import re
+
+    if "expected_sha256" not in data:
+        return {}
+    pins = data["expected_sha256"]
+    if not isinstance(pins, dict) or pins.keys() != set(files):
+        raise ValueError("expected_sha256 must cover exactly the selected files")
+    if any(not isinstance(h, str) or not re.fullmatch("[0-9a-fA-F]{64}", h) for h in pins.values()):
+        raise ValueError("expected_sha256 values require 64 hexadecimal characters")
+    return {name: h.lower() for name, h in pins.items()}
+
+
+def _read_snapshot(path, size):
+    with path.open("rb") as stream:
+        content = stream.read(size + 1)
+    if len(content) != size:
+        raise ValueError("selected file size changed")
+    return content
 
 
 def analyze(data, base_dir):
@@ -70,6 +99,8 @@ def analyze(data, base_dir):
     ):
         raise ValueError("invalid manifest")
     out = []
+    pins = _pins(data, files)
+    changed = []
     missing = []
     total = 0
     base = base_dir.resolve()
@@ -86,7 +117,7 @@ def analyze(data, base_dir):
         if (
             any(x in name for x in ("\\", ":"))
             or any(x in ("", ".", "..") for x in name.split("/"))
-            or name.casefold() == "replay-manifest.json"
+            or name.split("/")[0].casefold() == "replay-manifest.json"
             or name.casefold() in seen_paths
             or any(
                 part.rstrip(" .") != part
@@ -102,6 +133,8 @@ def analyze(data, base_dir):
             p = p / part
             if p.is_symlink():
                 raise ValueError("symlinks not permitted")
+        if not p.resolve().is_relative_to(base):
+            raise ValueError("file outside manifest directory")
         if not p.is_file():
             missing.append(name)
             continue
@@ -109,12 +142,13 @@ def analyze(data, base_dir):
         total += size
         if total > 50_000_000:
             raise ValueError("archive limit exceeded")
-        content = p.read_bytes()
-        if len(content) != size:
-            raise ValueError("file changed")
-        out.append({"path": name, "size": size, "sha256": hashlib.sha256(content).hexdigest()})
-    return report(
-        not missing,
+        content = _read_snapshot(p, size)
+        digest = hashlib.sha256(content).hexdigest()
+        out.append({"path": name, "size": size, "sha256": digest})
+        if pins and digest != pins[name]:
+            changed.append({"path": name, "expected": pins[name], "actual": digest})
+    result = report(
+        not missing and not changed,
         {
             "selected": len(files),
             "present": len(out),
@@ -123,20 +157,24 @@ def analyze(data, base_dir):
         },
         {"files": out, "missing": missing, "replay": argv, "environment": env},
     )
+    if pins:
+        result["summary"]["changed"] = len(changed)
+        result["details"]["changed"] = changed
+    return result
 
 
 def pack(data, base_dir, output):
     """Create a deterministic archive; never overwrite an existing output."""
     result = analyze(data, base_dir)
     if not result["ok"]:
-        raise ValueError("manifest contains missing files")
+        raise ValueError("manifest contains missing or changed files")
     payload = {}
     for record in result["details"]["files"]:
         name = record["path"]
         path = base_dir.resolve() / name
         if path.resolve() != path or not path.is_file():
             raise ValueError("selected path changed")
-        content = path.read_bytes()
+        content = _read_snapshot(path, record["size"])
         if (
             len(content) != record["size"]
             or hashlib.sha256(content).hexdigest() != record["sha256"]
@@ -175,6 +213,7 @@ def main(argv=None):
             ns.input.read_text(encoding="utf-8"),
             object_pairs_hook=_object,
             parse_constant=_constant,
+            parse_float=_finite_float,
         )
         if not isinstance(data, dict):
             raise ValueError("input must be JSON object")
@@ -184,7 +223,7 @@ def main(argv=None):
             else analyze(data, ns.input.parent)
         )
         rendered = json.dumps(result, ensure_ascii=True, allow_nan=False, indent=2)
-    except (ValueError, KeyError, TypeError, OverflowError, OSError) as exc:
+    except (ValueError, KeyError, TypeError, ArithmeticError, OSError, RecursionError) as exc:
         print(f"input error: {exc}", file=sys.stderr)
         return 2
     if ns.json:

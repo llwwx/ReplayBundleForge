@@ -2,7 +2,7 @@
 
 <img src="assets/banner.zh-CN.svg" alt="ReplayBundleForge · 真实文件清单、SHA-256、确定性 ZIP 打包与复现实例" width="100%">
 
-**真实文件清单、SHA-256、确定性 ZIP 打包与复现实例**
+**创建重放 ZIP 前，逐文件核对实际内容。**
 
 <img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
 
@@ -11,6 +11,28 @@
 [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
 </div>
+
+**一分钟试跑** · Python 3.11+ · 在仓库根目录运行 · 只需标准库
+
+两个文件都存在，大小也与基线一致。`data.txt` 的基线内容是 8 个字节的 `sample!\n`，当前[输入](examples/data.txt) 却是同为 8 个字节的 `example\n`。
+
+```bash
+python replaybundleforge.py examples/pinned.json --json
+```
+
+[输入](examples/pinned.json) → [完整报告](examples/pinned.report.json)，`REVIEW`，退出码 `1`。
+
+报告中的 `summary`
+
+```json
+{"selected":2,"present":2,"missing":0,"total_bytes":86,"changed":1}
+```
+
+## 如何固定已审阅的文件集合
+
+从审阅过的报告中用 `{row["path"]: row["sha256"] for row in report["details"]["files"]}` 生成 `expected_sha256`。每个选中文件对应一个 64 位十六进制摘要。键不能遗漏或多出。报告分别列出缺失与内容变化，`details.changed` 提供预期和实际摘要。
+
+先检查再打包。单独检查发现变化时退出码为 1。若带 `--pack`，发现缺失或变化会在创建 ZIP 之前拒绝打包，退出码为 2。请将基线与可改动的输入分开保管。摘要只能验证与基线是否一致，无法证明基线来源。
 
 ## 为什么用 ReplayBundleForge
 
