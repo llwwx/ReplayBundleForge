@@ -1,20 +1,20 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="ReplayBundleForge · Build a portable replay manifest from explicitly selected project files." width="100%">
-
-**Check the bytes behind a replay manifest before creating a ZIP.**
-
-<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
-
 **English** · [简体中文](README.zh-CN.md) · [Actions](https://github.com/llwwx/ReplayBundleForge/actions/workflows/ci.yml)
+
+<img src="assets/banner.svg" alt="ReplayBundleForge · Eight bytes. Different files." width="100%">
+
+**Verify a replay manifest against local files and pinned SHA-256 digests before handing an experiment to someone else.**
 
 [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
 </div>
 
-**One-minute check** · Python 3.11+ · Run from the checkout · Standard library only
+## One-minute demo
 
 Both files still exist and their sizes match the baseline. The pinned digest for `data.txt` is for the eight bytes `sample!\n`. The current [input](examples/data.txt) contains `example\n`, also eight bytes.
+
+From the checkout with Python 3.11 or later
 
 ```bash
 python replaybundleforge.py examples/pinned.json --json
@@ -22,11 +22,20 @@ python replaybundleforge.py examples/pinned.json --json
 
 [Input](examples/pinned.json) → [Full report](examples/pinned.report.json) · `REVIEW` · exit `1`.
 
+<img src="assets/concept.svg" alt="Both files are present. The eight bytes in data.txt changed from sample! plus a newline to example plus a newline." width="100%">
+
+> Recover the intended input or review the change before pinning a new digest. The replay command is recorded only.
+
+<details>
+<summary>Inspect the JSON example</summary>
+
 Reported `summary`
 
 ```json
 {"selected":2,"present":2,"missing":0,"total_bytes":86,"changed":1}
 ```
+
+</details>
 
 ## How to lock a reviewed file set
 
@@ -40,7 +49,9 @@ Run the check first. A mismatch returns review code 1. Packing with `--pack` ref
 - A stale file enters a bundle.
 - A replay depends on undocumented metadata.
 
-<img src="assets/concept.svg" alt="Compare clean and flagged examples · missing" width="100%">
+## How it works
+
+Read only selected relative regular files, measure sizes and SHA-256 digests, attach an explicit replay argv and environment metadata. Reject symlinks/unsafe paths and missing entries; a separate pack function emits a deterministic ZIP from this validated inventory.
 
 ## Quick start
 
@@ -58,11 +69,7 @@ The next command intentionally exits with code 1. Inspect the report to see why 
 replaybundleforge examples/flagged.json
 ```
 
-<img src="assets/demo.svg" alt="ReplayBundleForge terminal output for both fixtures, exit codes 0 and 1" width="100%">
-
-## How it works
-
-Read only selected relative regular files, measure sizes and SHA-256 digests, attach an explicit replay argv and environment metadata. Reject symlinks/unsafe paths and missing entries; a separate pack function emits a deterministic ZIP from this validated inventory.
+<img src="assets/demo.svg" alt="ReplayBundleForge terminal runs, clean.json exits 0 and flagged.json exits 1" width="100%">
 
 ## Integration
 
@@ -157,6 +164,8 @@ Every archive path component is checked for Windows device names on all platform
 Paths also reject trailing spaces or dots, invalid Windows path characters and case-insensitive duplicate full paths. Review file contents before sharing. Keep the source directory stable while bundling.
 
 ## Development
+
+<img src="assets/badges.svg" alt="Python 3.11+, standard library, v0.1.0, 0BSD" width="490">
 
 The [workflow](.github/workflows/ci.yml) checks Python 3.11 and 3.12 on Linux, Windows and macOS. In a fresh environment, run these commands from the repository root in Bash.
 

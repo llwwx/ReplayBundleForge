@@ -1,20 +1,20 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" alt="ReplayBundleForge · 真实文件清单、SHA-256、确定性 ZIP 打包与复现实例" width="100%">
-
-**创建重放 ZIP 前，逐文件核对实际内容。**
-
-<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
-
 [English](README.md) · **简体中文** · [持续集成](https://github.com/llwwx/ReplayBundleForge/actions/workflows/ci.yml)
+
+<img src="assets/banner.zh-CN.svg" alt="ReplayBundleForge · 同样八字节，内容已经变了" width="100%">
+
+**交付实验前对照清单检查本地文件和锁定的 SHA-256 摘要，找出缺失或被替换的输入。**
 
 [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
 </div>
 
-**一分钟试跑** · Python 3.11+ · 在仓库根目录运行 · 只需标准库
+## 一分钟试跑
 
 两个文件都存在，大小也与基线一致。`data.txt` 的基线内容是 8 个字节的 `sample!\n`，当前[输入](examples/data.txt) 却是同为 8 个字节的 `example\n`。
+
+在仓库根目录用 Python 3.11 或更高版本运行
 
 ```bash
 python replaybundleforge.py examples/pinned.json --json
@@ -22,11 +22,20 @@ python replaybundleforge.py examples/pinned.json --json
 
 [输入](examples/pinned.json) → [完整报告](examples/pinned.report.json)，`REVIEW`，退出码 `1`。
 
+<img src="assets/concept.zh-CN.svg" alt="两个文件都在。data.txt 仍有 8 个字节，内容从 sample! 加换行变成了 example 加换行。" width="100%">
+
+> 先找回原输入或复核变更，再决定是否更新摘要。清单只记录重放命令。
+
+<details>
+<summary>查看 JSON 示例</summary>
+
 报告中的 `summary`
 
 ```json
 {"selected":2,"present":2,"missing":0,"total_bytes":86,"changed":1}
 ```
+
+</details>
 
 ## 如何固定已审阅的文件集合
 
@@ -40,7 +49,9 @@ python replaybundleforge.py examples/pinned.json --json
 - 旧文件混入归档。
 - 重放依赖未记录的环境信息。
 
-<img src="assets/concept.zh-CN.svg" alt="通过与复核样例的字段对照 · missing" width="100%">
+## 工作原理
+
+只读取清单中选定的普通文件，记录大小和 SHA-256 摘要，附上重放参数与环境元数据。路径不安全或指向符号链接时拒绝处理。缺失项单独列出，只有清单通过才允许打包。
 
 ## 快速开始
 
@@ -58,11 +69,7 @@ replaybundleforge examples/clean.json --json
 replaybundleforge examples/flagged.json
 ```
 
-<img src="assets/demo.zh-CN.svg" alt="ReplayBundleForge 两组示例的终端输出及退出码 0 和 1" width="100%">
-
-## 工作原理
-
-只读取清单中选定的普通文件，记录大小和 SHA-256 摘要，附上重放参数与环境元数据。路径不安全或指向符号链接时拒绝处理。缺失项单独列出，只有清单通过才允许打包。
+<img src="assets/demo.zh-CN.svg" alt="ReplayBundleForge 终端实录，clean.json 退出码 0，flagged.json 退出码 1" width="100%">
 
 ## 集成示例
 
@@ -157,6 +164,8 @@ replaybundleforge examples/clean.json --pack replay.zip
 ```
 
 ## 开发验证
+
+<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，仅用标准库，版本 0.1.0，0BSD" width="490">
 
 仓库的[工作流](.github/workflows/ci.yml)覆盖 Linux、Windows、macOS 和 Python 3.11、3.12。可在干净的环境中从仓库根目录用 Bash 复核。
 

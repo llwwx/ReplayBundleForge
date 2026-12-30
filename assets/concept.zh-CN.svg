@@ -1,39 +1,145 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="344" viewBox="0 0 960 344" role="img" xml:lang="zh-CN">
-<title>ReplayBundleForge · 脚本迁移时缺少输入。</title>
-<rect x="0" y="0" width="960" height="344" fill="#0a1426" rx="18" stroke="none"/>
-<text x="32" y="43" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="23" font-weight="650" fill="#eff6ff" text-anchor="start">脚本迁移时缺少输入。</text>
-<text x="33" y="76" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="400" fill="#b7c8df" text-anchor="start">用两份输入文件对照同一组报告字段。</text>
-<rect x="30" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="54" cy="128" r="5" fill="#6de6c4"/>
-<text x="72" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#6de6c4" text-anchor="start">通过</text>
-<text x="448" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">clean.json</text>
-<rect x="49" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="51" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">missing</text>
-<text x="449" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">0</text>
-<rect x="52" y="191" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<text x="51" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">present</text>
-<text x="449" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">2</text>
-<rect x="52" y="240" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="52" y="240" width="396.0" height="4" fill="#6de6c4" rx="2" stroke="none"/>
-<text x="51" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">total_bytes</text>
-<text x="449" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">86</text>
-<rect x="52" y="289" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="52" y="289" width="396.0" height="4" fill="#6de6c4" rx="2" stroke="none"/>
-<rect x="491" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="515" cy="128" r="5" fill="#ffbd7d"/>
-<text x="533" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#ffbd7d" text-anchor="start">需复核</text>
-<text x="909" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">flagged.json</text>
-<rect x="510" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="512" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">missing</text>
-<text x="910" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">1</text>
-<rect x="513" y="191" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="191" width="396.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
-<text x="512" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">present</text>
-<text x="910" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">1</text>
-<rect x="513" y="240" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="240" width="198.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
-<text x="512" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">total_bytes</text>
-<text x="910" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">78</text>
-<rect x="513" y="289" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="289" width="359.163" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="438" viewBox="0 0 1200 438" role="img" aria-labelledby="title desc">
+<title id="title">同样八字节，内容已经变了</title>
+<desc id="desc">两个文件都在。data.txt 仍有 8 个字节，内容从 sample! 加换行变成了 example 加换行。</desc>
+<rect x="0.00" y="0.00" width="1200.00" height="438.00" rx="0" fill="#222a38" stroke="none" stroke-width="1" />
+<text x="46.0" y="54.0" fill="#f8edd9" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="33.00" font-weight="680" text-anchor="start" letter-spacing="-0.6" xml:space="preserve" >文件大小相同，内容已经改变</text>
+<text x="1158.0" y="51.0" fill="#c5beb2" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="16.00" font-weight="600" text-anchor="end" letter-spacing="1.7" xml:space="preserve" >data.txt   /   8 B</text>
+<text x="46.0" y="91.0" fill="#c5beb2" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="21.00" font-weight="490" text-anchor="start" letter-spacing="0" xml:space="preserve" >每根条纹对应摘要的一个十六进制位，文字列出前 16 位。</text>
+<text x="47.0" y="157.0" fill="#f9b76a" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="24.00" font-weight="680" text-anchor="start" letter-spacing="0" xml:space="preserve" >锁定</text>
+<text x="47.0" y="197.0" fill="#f8edd9" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="27.00" font-weight="600" text-anchor="start" letter-spacing="0" xml:space="preserve" >sample!\n</text>
+<rect x="325.00" y="164.00" width="9.00" height="25.00" rx="1" fill="#83694e" stroke="none" stroke-width="1" />
+<rect x="338.00" y="157.60" width="9.00" height="31.40" rx="1" fill="#9a7954" stroke="none" stroke-width="1" />
+<rect x="351.00" y="146.93" width="9.00" height="42.07" rx="1" fill="#c2935d" stroke="none" stroke-width="1" />
+<rect x="364.00" y="138.40" width="9.00" height="50.60" rx="1" fill="#e1a765" stroke="none" stroke-width="1" />
+<rect x="377.00" y="140.53" width="9.00" height="48.47" rx="1" fill="#d9a263" stroke="none" stroke-width="1" />
+<rect x="390.00" y="142.67" width="9.00" height="46.33" rx="1" fill="#d29d61" stroke="none" stroke-width="1" />
+<rect x="403.00" y="146.93" width="9.00" height="42.07" rx="1" fill="#c2935d" stroke="none" stroke-width="1" />
+<rect x="416.00" y="136.27" width="9.00" height="52.73" rx="1" fill="#e9ad66" stroke="none" stroke-width="1" />
+<rect x="429.00" y="140.53" width="9.00" height="48.47" rx="1" fill="#d9a263" stroke="none" stroke-width="1" />
+<rect x="442.00" y="140.53" width="9.00" height="48.47" rx="1" fill="#d9a263" stroke="none" stroke-width="1" />
+<rect x="455.00" y="157.60" width="9.00" height="31.40" rx="1" fill="#9a7954" stroke="none" stroke-width="1" />
+<rect x="468.00" y="155.47" width="9.00" height="33.53" rx="1" fill="#a27e56" stroke="none" stroke-width="1" />
+<rect x="481.00" y="159.73" width="9.00" height="29.27" rx="1" fill="#937452" stroke="none" stroke-width="1" />
+<rect x="494.00" y="142.67" width="9.00" height="46.33" rx="1" fill="#d29d61" stroke="none" stroke-width="1" />
+<rect x="507.00" y="146.93" width="9.00" height="42.07" rx="1" fill="#c2935d" stroke="none" stroke-width="1" />
+<rect x="520.00" y="136.27" width="9.00" height="52.73" rx="1" fill="#e9ad66" stroke="none" stroke-width="1" />
+<rect x="533.00" y="146.93" width="9.00" height="42.07" rx="1" fill="#c2935d" stroke="none" stroke-width="1" />
+<rect x="546.00" y="157.60" width="9.00" height="31.40" rx="1" fill="#9a7954" stroke="none" stroke-width="1" />
+<rect x="559.00" y="164.00" width="9.00" height="25.00" rx="1" fill="#83694e" stroke="none" stroke-width="1" />
+<rect x="572.00" y="159.73" width="9.00" height="29.27" rx="1" fill="#937452" stroke="none" stroke-width="1" />
+<rect x="585.00" y="146.93" width="9.00" height="42.07" rx="1" fill="#c2935d" stroke="none" stroke-width="1" />
+<rect x="598.00" y="155.47" width="9.00" height="33.53" rx="1" fill="#a27e56" stroke="none" stroke-width="1" />
+<rect x="611.00" y="155.47" width="9.00" height="33.53" rx="1" fill="#a27e56" stroke="none" stroke-width="1" />
+<rect x="624.00" y="157.60" width="9.00" height="31.40" rx="1" fill="#9a7954" stroke="none" stroke-width="1" />
+<rect x="637.00" y="136.27" width="9.00" height="52.73" rx="1" fill="#e9ad66" stroke="none" stroke-width="1" />
+<rect x="650.00" y="151.20" width="9.00" height="37.80" rx="1" fill="#b2885a" stroke="none" stroke-width="1" />
+<rect x="663.00" y="161.87" width="9.00" height="27.13" rx="1" fill="#8b6f50" stroke="none" stroke-width="1" />
+<rect x="676.00" y="153.33" width="9.00" height="35.67" rx="1" fill="#aa8358" stroke="none" stroke-width="1" />
+<rect x="689.00" y="164.00" width="9.00" height="25.00" rx="1" fill="#83694e" stroke="none" stroke-width="1" />
+<rect x="702.00" y="140.53" width="9.00" height="48.47" rx="1" fill="#d9a263" stroke="none" stroke-width="1" />
+<rect x="715.00" y="140.53" width="9.00" height="48.47" rx="1" fill="#d9a263" stroke="none" stroke-width="1" />
+<rect x="728.00" y="155.47" width="9.00" height="33.53" rx="1" fill="#a27e56" stroke="none" stroke-width="1" />
+<rect x="741.00" y="140.53" width="9.00" height="48.47" rx="1" fill="#d9a263" stroke="none" stroke-width="1" />
+<rect x="754.00" y="146.93" width="9.00" height="42.07" rx="1" fill="#c2935d" stroke="none" stroke-width="1" />
+<rect x="767.00" y="161.87" width="9.00" height="27.13" rx="1" fill="#8b6f50" stroke="none" stroke-width="1" />
+<rect x="780.00" y="132.00" width="9.00" height="57.00" rx="1" fill="#f9b76a" stroke="none" stroke-width="1" />
+<rect x="793.00" y="155.47" width="9.00" height="33.53" rx="1" fill="#a27e56" stroke="none" stroke-width="1" />
+<rect x="806.00" y="144.80" width="9.00" height="44.20" rx="1" fill="#ca985f" stroke="none" stroke-width="1" />
+<rect x="819.00" y="164.00" width="9.00" height="25.00" rx="1" fill="#83694e" stroke="none" stroke-width="1" />
+<rect x="832.00" y="138.40" width="9.00" height="50.60" rx="1" fill="#e1a765" stroke="none" stroke-width="1" />
+<rect x="845.00" y="138.40" width="9.00" height="50.60" rx="1" fill="#e1a765" stroke="none" stroke-width="1" />
+<rect x="858.00" y="132.00" width="9.00" height="57.00" rx="1" fill="#f9b76a" stroke="none" stroke-width="1" />
+<rect x="871.00" y="136.27" width="9.00" height="52.73" rx="1" fill="#e9ad66" stroke="none" stroke-width="1" />
+<rect x="884.00" y="134.13" width="9.00" height="54.87" rx="1" fill="#f1b268" stroke="none" stroke-width="1" />
+<rect x="897.00" y="140.53" width="9.00" height="48.47" rx="1" fill="#d9a263" stroke="none" stroke-width="1" />
+<rect x="910.00" y="159.73" width="9.00" height="29.27" rx="1" fill="#937452" stroke="none" stroke-width="1" />
+<rect x="923.00" y="149.07" width="9.00" height="39.93" rx="1" fill="#ba8e5b" stroke="none" stroke-width="1" />
+<rect x="936.00" y="134.13" width="9.00" height="54.87" rx="1" fill="#f1b268" stroke="none" stroke-width="1" />
+<rect x="949.00" y="149.07" width="9.00" height="39.93" rx="1" fill="#ba8e5b" stroke="none" stroke-width="1" />
+<rect x="962.00" y="134.13" width="9.00" height="54.87" rx="1" fill="#f1b268" stroke="none" stroke-width="1" />
+<rect x="975.00" y="136.27" width="9.00" height="52.73" rx="1" fill="#e9ad66" stroke="none" stroke-width="1" />
+<rect x="988.00" y="144.80" width="9.00" height="44.20" rx="1" fill="#ca985f" stroke="none" stroke-width="1" />
+<rect x="1001.00" y="134.13" width="9.00" height="54.87" rx="1" fill="#f1b268" stroke="none" stroke-width="1" />
+<rect x="1014.00" y="132.00" width="9.00" height="57.00" rx="1" fill="#f9b76a" stroke="none" stroke-width="1" />
+<rect x="1027.00" y="149.07" width="9.00" height="39.93" rx="1" fill="#ba8e5b" stroke="none" stroke-width="1" />
+<rect x="1040.00" y="164.00" width="9.00" height="25.00" rx="1" fill="#83694e" stroke="none" stroke-width="1" />
+<rect x="1053.00" y="132.00" width="9.00" height="57.00" rx="1" fill="#f9b76a" stroke="none" stroke-width="1" />
+<rect x="1066.00" y="142.67" width="9.00" height="46.33" rx="1" fill="#d29d61" stroke="none" stroke-width="1" />
+<rect x="1079.00" y="161.87" width="9.00" height="27.13" rx="1" fill="#8b6f50" stroke="none" stroke-width="1" />
+<rect x="1092.00" y="153.33" width="9.00" height="35.67" rx="1" fill="#aa8358" stroke="none" stroke-width="1" />
+<rect x="1105.00" y="136.27" width="9.00" height="52.73" rx="1" fill="#e9ad66" stroke="none" stroke-width="1" />
+<rect x="1118.00" y="155.47" width="9.00" height="33.53" rx="1" fill="#a27e56" stroke="none" stroke-width="1" />
+<rect x="1131.00" y="142.67" width="9.00" height="46.33" rx="1" fill="#d29d61" stroke="none" stroke-width="1" />
+<rect x="1144.00" y="151.20" width="9.00" height="37.80" rx="1" fill="#b2885a" stroke="none" stroke-width="1" />
+<text x="325.0" y="217.0" fill="#f9b76a" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="21.00" font-weight="600" text-anchor="start" letter-spacing="0" xml:space="preserve" >038cba8dbb342a8d…</text>
+<text x="47.0" y="273.0" fill="#f07f70" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="24.00" font-weight="680" text-anchor="start" letter-spacing="0" xml:space="preserve" >磁盘</text>
+<text x="47.0" y="313.0" fill="#f8edd9" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="27.00" font-weight="600" text-anchor="start" letter-spacing="0" xml:space="preserve" >example\n</text>
+<rect x="325.00" y="277.87" width="9.00" height="27.13" rx="1" fill="#865353" stroke="none" stroke-width="1" />
+<rect x="338.00" y="273.60" width="9.00" height="31.40" rx="1" fill="#955a57" stroke="none" stroke-width="1" />
+<rect x="351.00" y="269.33" width="9.00" height="35.67" rx="1" fill="#a4605b" stroke="none" stroke-width="1" />
+<rect x="364.00" y="269.33" width="9.00" height="35.67" rx="1" fill="#a4605b" stroke="none" stroke-width="1" />
+<rect x="377.00" y="280.00" width="9.00" height="25.00" rx="1" fill="#7f5051" stroke="none" stroke-width="1" />
+<rect x="390.00" y="273.60" width="9.00" height="31.40" rx="1" fill="#955a57" stroke="none" stroke-width="1" />
+<rect x="403.00" y="269.33" width="9.00" height="35.67" rx="1" fill="#a4605b" stroke="none" stroke-width="1" />
+<rect x="416.00" y="280.00" width="9.00" height="25.00" rx="1" fill="#7f5051" stroke="none" stroke-width="1" />
+<rect x="429.00" y="258.67" width="9.00" height="46.33" rx="1" fill="#ca6f66" stroke="none" stroke-width="1" />
+<rect x="442.00" y="262.93" width="9.00" height="42.07" rx="1" fill="#bb6962" stroke="none" stroke-width="1" />
+<rect x="455.00" y="267.20" width="9.00" height="37.80" rx="1" fill="#ac635e" stroke="none" stroke-width="1" />
+<rect x="468.00" y="262.93" width="9.00" height="42.07" rx="1" fill="#bb6962" stroke="none" stroke-width="1" />
+<rect x="481.00" y="277.87" width="9.00" height="27.13" rx="1" fill="#865353" stroke="none" stroke-width="1" />
+<rect x="494.00" y="254.40" width="9.00" height="50.60" rx="1" fill="#d9766a" stroke="none" stroke-width="1" />
+<rect x="507.00" y="262.93" width="9.00" height="42.07" rx="1" fill="#bb6962" stroke="none" stroke-width="1" />
+<rect x="520.00" y="271.47" width="9.00" height="33.53" rx="1" fill="#9d5d59" stroke="none" stroke-width="1" />
+<rect x="533.00" y="254.40" width="9.00" height="50.60" rx="1" fill="#d9766a" stroke="none" stroke-width="1" />
+<rect x="546.00" y="262.93" width="9.00" height="42.07" rx="1" fill="#bb6962" stroke="none" stroke-width="1" />
+<rect x="559.00" y="267.20" width="9.00" height="37.80" rx="1" fill="#ac635e" stroke="none" stroke-width="1" />
+<rect x="572.00" y="277.87" width="9.00" height="27.13" rx="1" fill="#865353" stroke="none" stroke-width="1" />
+<rect x="585.00" y="258.67" width="9.00" height="46.33" rx="1" fill="#ca6f66" stroke="none" stroke-width="1" />
+<rect x="598.00" y="258.67" width="9.00" height="46.33" rx="1" fill="#ca6f66" stroke="none" stroke-width="1" />
+<rect x="611.00" y="254.40" width="9.00" height="50.60" rx="1" fill="#d9766a" stroke="none" stroke-width="1" />
+<rect x="624.00" y="275.73" width="9.00" height="29.27" rx="1" fill="#8e5655" stroke="none" stroke-width="1" />
+<rect x="637.00" y="250.13" width="9.00" height="54.87" rx="1" fill="#e87c6e" stroke="none" stroke-width="1" />
+<rect x="650.00" y="269.33" width="9.00" height="35.67" rx="1" fill="#a4605b" stroke="none" stroke-width="1" />
+<rect x="663.00" y="256.53" width="9.00" height="48.47" rx="1" fill="#d27368" stroke="none" stroke-width="1" />
+<rect x="676.00" y="271.47" width="9.00" height="33.53" rx="1" fill="#9d5d59" stroke="none" stroke-width="1" />
+<rect x="689.00" y="271.47" width="9.00" height="33.53" rx="1" fill="#9d5d59" stroke="none" stroke-width="1" />
+<rect x="702.00" y="280.00" width="9.00" height="25.00" rx="1" fill="#7f5051" stroke="none" stroke-width="1" />
+<rect x="715.00" y="277.87" width="9.00" height="27.13" rx="1" fill="#865353" stroke="none" stroke-width="1" />
+<rect x="728.00" y="267.20" width="9.00" height="37.80" rx="1" fill="#ac635e" stroke="none" stroke-width="1" />
+<rect x="741.00" y="277.87" width="9.00" height="27.13" rx="1" fill="#865353" stroke="none" stroke-width="1" />
+<rect x="754.00" y="254.40" width="9.00" height="50.60" rx="1" fill="#d9766a" stroke="none" stroke-width="1" />
+<rect x="767.00" y="275.73" width="9.00" height="29.27" rx="1" fill="#8e5655" stroke="none" stroke-width="1" />
+<rect x="780.00" y="256.53" width="9.00" height="48.47" rx="1" fill="#d27368" stroke="none" stroke-width="1" />
+<rect x="793.00" y="273.60" width="9.00" height="31.40" rx="1" fill="#955a57" stroke="none" stroke-width="1" />
+<rect x="806.00" y="273.60" width="9.00" height="31.40" rx="1" fill="#955a57" stroke="none" stroke-width="1" />
+<rect x="819.00" y="258.67" width="9.00" height="46.33" rx="1" fill="#ca6f66" stroke="none" stroke-width="1" />
+<rect x="832.00" y="273.60" width="9.00" height="31.40" rx="1" fill="#955a57" stroke="none" stroke-width="1" />
+<rect x="845.00" y="250.13" width="9.00" height="54.87" rx="1" fill="#e87c6e" stroke="none" stroke-width="1" />
+<rect x="858.00" y="271.47" width="9.00" height="33.53" rx="1" fill="#9d5d59" stroke="none" stroke-width="1" />
+<rect x="871.00" y="248.00" width="9.00" height="57.00" rx="1" fill="#f07f70" stroke="none" stroke-width="1" />
+<rect x="884.00" y="273.60" width="9.00" height="31.40" rx="1" fill="#955a57" stroke="none" stroke-width="1" />
+<rect x="897.00" y="280.00" width="9.00" height="25.00" rx="1" fill="#7f5051" stroke="none" stroke-width="1" />
+<rect x="910.00" y="275.73" width="9.00" height="29.27" rx="1" fill="#8e5655" stroke="none" stroke-width="1" />
+<rect x="923.00" y="258.67" width="9.00" height="46.33" rx="1" fill="#ca6f66" stroke="none" stroke-width="1" />
+<rect x="936.00" y="254.40" width="9.00" height="50.60" rx="1" fill="#d9766a" stroke="none" stroke-width="1" />
+<rect x="949.00" y="267.20" width="9.00" height="37.80" rx="1" fill="#ac635e" stroke="none" stroke-width="1" />
+<rect x="962.00" y="262.93" width="9.00" height="42.07" rx="1" fill="#bb6962" stroke="none" stroke-width="1" />
+<rect x="975.00" y="280.00" width="9.00" height="25.00" rx="1" fill="#7f5051" stroke="none" stroke-width="1" />
+<rect x="988.00" y="254.40" width="9.00" height="50.60" rx="1" fill="#d9766a" stroke="none" stroke-width="1" />
+<rect x="1001.00" y="258.67" width="9.00" height="46.33" rx="1" fill="#ca6f66" stroke="none" stroke-width="1" />
+<rect x="1014.00" y="269.33" width="9.00" height="35.67" rx="1" fill="#a4605b" stroke="none" stroke-width="1" />
+<rect x="1027.00" y="256.53" width="9.00" height="48.47" rx="1" fill="#d27368" stroke="none" stroke-width="1" />
+<rect x="1040.00" y="267.20" width="9.00" height="37.80" rx="1" fill="#ac635e" stroke="none" stroke-width="1" />
+<rect x="1053.00" y="262.93" width="9.00" height="42.07" rx="1" fill="#bb6962" stroke="none" stroke-width="1" />
+<rect x="1066.00" y="267.20" width="9.00" height="37.80" rx="1" fill="#ac635e" stroke="none" stroke-width="1" />
+<rect x="1079.00" y="252.27" width="9.00" height="52.73" rx="1" fill="#e1796c" stroke="none" stroke-width="1" />
+<rect x="1092.00" y="250.13" width="9.00" height="54.87" rx="1" fill="#e87c6e" stroke="none" stroke-width="1" />
+<rect x="1105.00" y="271.47" width="9.00" height="33.53" rx="1" fill="#9d5d59" stroke="none" stroke-width="1" />
+<rect x="1118.00" y="262.93" width="9.00" height="42.07" rx="1" fill="#bb6962" stroke="none" stroke-width="1" />
+<rect x="1131.00" y="252.27" width="9.00" height="52.73" rx="1" fill="#e1796c" stroke="none" stroke-width="1" />
+<rect x="1144.00" y="250.13" width="9.00" height="54.87" rx="1" fill="#e87c6e" stroke="none" stroke-width="1" />
+<text x="325.0" y="333.0" fill="#f07f70" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="21.00" font-weight="600" text-anchor="start" letter-spacing="0" xml:space="preserve" >13550350a8681c84…</text>
+<rect x="0.00" y="370.00" width="1200.00" height="68.00" rx="0" fill="#f8edd9" stroke="none" stroke-width="1" />
+<text x="44.0" y="413.0" fill="#222a38" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="21.00" font-weight="650" text-anchor="start" letter-spacing="0" xml:space="preserve" >script.py 与锁定摘要一致</text>
+<text x="1154.0" y="413.0" fill="#222a38" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="19.00" font-weight="560" text-anchor="end" letter-spacing="0" xml:space="preserve" >changed  1 / 2</text>
 </svg>
