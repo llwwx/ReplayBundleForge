@@ -59,6 +59,35 @@ def _constant(value):
 PROJECT = "ReplayBundleForge"
 TAGLINE = "Build a portable replay manifest from explicitly selected project files."
 
+_WINDOWS_DEVICES = {
+    "CON",
+    "PRN",
+    "AUX",
+    "NUL",
+    "CONIN$",
+    "CONOUT$",
+    *(prefix + digit for prefix in ("COM", "LPT") for digit in "123456789¹²³"),
+}
+
+
+def _archive_parts(name):
+    """Apply the same Windows name rules on every host before accessing the path."""
+    parts = name.split("/")
+    if parts[0].casefold() == "replay-manifest.json":
+        raise ValueError("unsafe or reserved path")
+    for part in parts:
+        # Extensions and spaces immediately before the first dot do not
+        # disambiguate devices such as NUL .csv or COM¹.log.
+        stem = part.partition(".")[0].rstrip(" ").upper()
+        if (
+            not part
+            or part.endswith((" ", "."))
+            or stem in _WINDOWS_DEVICES
+            or any(ord(ch) < 32 or ch in '<>:"\\|?*' for ch in part)
+        ):
+            raise ValueError("unsafe or reserved path")
+    return parts
+
 
 def _pins(data, files):
     """Require a complete set of path-specific digests when a baseline is supplied."""
@@ -105,31 +134,13 @@ def analyze(data, base_dir):
     total = 0
     base = base_dir.resolve()
     seen_paths = set()
-    reserved = {
-        "CON",
-        "PRN",
-        "AUX",
-        "NUL",
-        *[f"COM{i}" for i in range(1, 10)],
-        *[f"LPT{i}" for i in range(1, 10)],
-    }
     for name in sorted(files):
-        if (
-            any(x in name for x in ("\\", ":"))
-            or any(x in ("", ".", "..") for x in name.split("/"))
-            or name.split("/")[0].casefold() == "replay-manifest.json"
-            or name.casefold() in seen_paths
-            or any(
-                part.rstrip(" .") != part
-                or part.split(".")[0].upper() in reserved
-                or any(ord(ch) < 32 or ch in '<>"|?*' for ch in part)
-                for part in name.split("/")
-            )
-        ):
+        parts = _archive_parts(name)
+        if name.casefold() in seen_paths:
             raise ValueError("unsafe or reserved path")
         seen_paths.add(name.casefold())
         p = base
-        for part in name.split("/"):
+        for part in parts:
             p = p / part
             if p.is_symlink():
                 raise ValueError("symlinks not permitted")

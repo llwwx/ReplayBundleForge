@@ -152,7 +152,9 @@ replaybundleforge examples/clean.json --pack replay.zip
 
 The ZIP is deterministic (fixed metadata, sorted paths, stored bytes) and includes `replay-manifest.json`. Existing output paths are never overwritten. Inspect all selected files before packaging: the archive includes their actual content. The replay command is recorded, not executed, and is relative to the archive root. No environment installation or hidden-file capture happens automatically.
 
-Archive paths reject Windows reserved device names, trailing space/dot, invalid Windows path characters and case-insensitive duplicate full paths. Review file contents before sharing. Keep the source directory stable while bundling.
+Every archive path component is checked for Windows device names on all platforms, including directories. Names such as `NUL .csv`, `COM¹.txt`, `LPT².log` and `CONOUT$` fail validation with exit `2` even under a missing directory. An ordinary missing file such as `missing/COM10.txt` gives a review result with exit `1` when checking the manifest.
+
+Paths also reject trailing spaces or dots, invalid Windows path characters and case-insensitive duplicate full paths. Review file contents before sharing. Keep the source directory stable while bundling.
 
 ## Development
 

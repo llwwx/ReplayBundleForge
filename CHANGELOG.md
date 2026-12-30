@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Reject Windows device aliases in every archive path component on all platforms.
 - Compare selected files with pinned SHA-256 digests before creating an archive.
 - Reject JSON numeric overflow and excessive nesting with exit code 2.
 

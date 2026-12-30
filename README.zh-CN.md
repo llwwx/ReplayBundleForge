@@ -148,7 +148,9 @@ replaybundleforge [-h] [--version] [--json] [--pack PATH] input
 
 归档固定元数据、按路径排序并原样存储字节，包含 `replay-manifest.json`。命令中的相对路径以归档根目录为基准。目标文件必须尚不存在，工具不会覆盖已有文件或自动安装环境。
 
-归档路径不能使用 Windows 保留设备名、禁用字符或以空格和句点结尾的路径段。完整路径忽略大小写后不可重复。打包期间请保持源目录不变。
+在所有平台上，归档路径中的每一段都要检查 Windows 保留设备名，目录也包括在内。即使上级目录不存在，`NUL .csv`、`COM¹.txt`、`LPT².log`、`CONOUT$` 等名称也会触发输入错误，退出码为 `2`。只检查清单时，`missing/COM10.txt` 这样的普通缺失文件则会标为待复核，退出码为 `1`。
+
+每一段也不能包含 Windows 禁用字符或以空格、句点结尾。完整路径忽略大小写后不可重复。分享前请检查文件内容，打包期间请保持源目录不变。
 
 ```bash
 replaybundleforge examples/clean.json --pack replay.zip
