@@ -105,7 +105,7 @@ replaybundleforge examples/clean.json --json > report.json
 
 ## Input and output
 
-files list nonempty safe relative paths, replay list of nonempty strings, environment object (non-secret version metadata). Files must be under the manifest directory, no symlinks. 50MB total limit.
+List 1 to 1,000 distinct relative paths in `files`. They must stay under the manifest directory with no symlinks, and their contents may total up to 50,000,000 bytes. Use `replay` for an array of nonempty argument strings and `environment` for non-secret version metadata.
 
 The table describes [clean.json](examples/clean.json) and [flagged.json](examples/flagged.json). Counts in parentheses give collection sizes. A dash marks an omitted field.
 

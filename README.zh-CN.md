@@ -62,7 +62,7 @@ replaybundleforge examples/flagged.json
 
 ## 工作原理
 
-files 显式列出相对路径，replay 记录参数数组，environment 保存环境说明。逐个核对普通文件并记录大小与摘要。可用 --pack 写入新 ZIP 文件。
+只读取清单中选定的普通文件，记录大小和 SHA-256 摘要，附上重放参数与环境元数据。路径不安全或指向符号链接时拒绝处理。缺失项单独列出，只有清单通过才允许打包。
 
 ## 集成示例
 
@@ -105,7 +105,7 @@ replaybundleforge examples/clean.json --json > report.json
 
 ## 输入与输出
 
-输入为 UTF-8 JSON 对象。各字段的约束见上方工作原理。
+`files` 列出清单目录内 1 到 1,000 个互不重复的相对路径，不允许符号链接。选中文件的总大小不得超过 50,000,000 字节。`replay` 是由非空字符串组成的参数数组。`environment` 只应包含可公开的版本等元数据。
 
 下表列出 [clean.json](examples/clean.json) 和 [flagged.json](examples/flagged.json) 的字段。括号内为集合大小，横线表示该样例未提供此字段。
 
@@ -142,11 +142,13 @@ replaybundleforge [-h] [--version] [--json] [--pack PATH] input
 
 ## 适用范围与限制
 
-打包包含实际内容，分享前请审查，重放命令不会自动执行。
+归档会写入所选文件的真实内容，分享前须逐项审查。工具只记录重放命令，不自动执行，也不会自动收集外部依赖或隐藏文件。
 
-## 扩展示例
+## 打包可复查的归档
 
-请先核对文件内容。压缩包记录重放命令但不执行，目标路径必须尚不存在。
+归档固定元数据、按路径排序并原样存储字节，包含 `replay-manifest.json`。命令中的相对路径以归档根目录为基准。目标文件必须尚不存在，工具不会覆盖已有文件或自动安装环境。
+
+归档路径不能使用 Windows 保留设备名、禁用字符或以空格和句点结尾的路径段。完整路径忽略大小写后不可重复。打包期间请保持源目录不变。
 
 ```bash
 replaybundleforge examples/clean.json --pack replay.zip
